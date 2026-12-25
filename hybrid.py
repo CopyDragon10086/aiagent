@@ -110,8 +110,8 @@ def show(hits, mode):
         memory.show([hit.row])
 
 
-def demo():
-    texts = [
+def demo_texts():
+    return [
         "CUDA 12.1：实验室旧显卡环境配置记录。",
         "CUDA 12.4 安装教程：下载驱动并设置环境变量。",
         "CUDA 12.6 安装教程：验证显卡驱动。",
@@ -119,6 +119,10 @@ def demo():
         "二叉树的深度优先遍历可以用栈实现。",
         "CUDA 12.10：模拟版本号，用于测试前缀误匹配。",
     ]
+
+
+def demo():
+    texts = demo_texts()
     with tempfile.TemporaryDirectory() as folder, closing(sqlite3.connect(":memory:")) as db:
         memory.init(db)
         path = Path(folder) / "demo.sqlite3"
