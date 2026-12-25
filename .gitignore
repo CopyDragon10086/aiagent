@@ -1,0 +1,19 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# 虚拟环境
+.venv/
+venv/
+
+# 环境变量与 API Key
+.env
+
+# 个人数据库与隐私资料
+data/
+*.db
+*.sqlite3
