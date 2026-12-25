@@ -57,8 +57,8 @@ def save(db, project, content, source, event_date=None):
     return cursor.lastrowid
 
 
-def find(db, project, keyword="", timeline=False):
-    """项目名精确匹配。关键词按原文或出处中的连续字符匹配。"""
+def find(db, project, keyword="", timeline=False, *, limit=10):
+    """项目名精确匹配。SQLite 的 LIMIT -1 让语义排序能看到全部候选。"""
     # SQLite 先将带偏移量的时间归一为 UTC，再转到北京时间，兼容只读旧库。
     column = "event_date" if has_event_date(db) else "NULL"
     order = "event_day DESC, " if timeline else ""
@@ -66,8 +66,8 @@ def find(db, project, keyword="", timeline=False):
         SELECT id, datetime(saved_at, '+8 hours') AS beijing_time,
                content, source, {column} AS event_day FROM records
         WHERE project = ? AND (instr(content, ?) > 0 OR instr(source, ?) > 0)
-        ORDER BY {order}beijing_time DESC, id DESC LIMIT 10
-    """, (project.strip(), keyword.strip(), keyword.strip())).fetchall()
+        ORDER BY {order}beijing_time DESC, id DESC LIMIT ?
+    """, (project.strip(), keyword.strip(), keyword.strip(), limit)).fetchall()
 
 
 def show(rows):
